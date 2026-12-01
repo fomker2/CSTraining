@@ -1,5 +1,6 @@
-﻿Timer? timer;
-void EndGame(object? state)
+﻿
+Timer? timer;
+void EndGame(object? state)                                       // Оканчивает игру              
 {
     Console.WriteLine("Вы проиграли!");
     Environment.Exit(0);
@@ -8,26 +9,30 @@ void EndGame(object? state)
 }
 
 
- Boolean CompareWord(String prev_word, String new_word)
+ Boolean CompareWord(String prev_word, String new_word)           // Проверяет, можно ли сделать новое слово из старого
  {
-     char[] c = prev_word.ToArray();
-     Array.Sort(c);
-     prev_word = new string(c);
+     int[] count =  new int[65536];
+     for (int i = 0; i < prev_word.Length; i++)
+     {
+         count[prev_word[i]]++;
+     }
 
-     c = new_word.ToArray();
-     Array.Sort(c);
-     new_word = new string(c);
-     
-     return prev_word.Contains(new_word);
+     for (int i = 0; i < new_word.Length; i++)
+     {
+         if (count[new_word[i]] == 0)
+             return false;
+         count[new_word[i]]--;
+     }
+     return true;
  }
 
- String StartGame(string prev_word, int t = 2)
+ String StartGame(string prev_word, int t = 2)                    // Начинает игру
  {
      string new_word;
  
      if (t % 2 == 0)
      {
-         timer.Change(5000, 5000);
+         timer.Change(10000, 10000);
          Console.Write("Второй игрок, введите слово: ");
          new_word = Console.ReadLine();
          
@@ -35,7 +40,7 @@ void EndGame(object? state)
      }
      else
      {
-         timer.Change(5000, 5000);
+         timer.Change(10000, 10000);
          Console.Write("Первый игрок, введите слово: ");
          new_word = Console.ReadLine();
 
@@ -58,8 +63,9 @@ void EndGame(object? state)
 
  }
 
- TimerCallback end = new TimerCallback(EndGame);
- timer = new Timer(end,0,5000,5000);
+ TimerCallback end = new TimerCallback(EndGame);                
+ timer = new Timer(end,0,10000,10000);          // Таймер
+
  Console.Write("Первый игрок, введите слово: ");
  string word1 = Console.ReadLine();
 
